@@ -54,6 +54,7 @@ embeddings = [
 
 [project.scripts]
 studybible-mcp = "study_bible_mcp.server:main"
+studybible = "study_bible_mcp.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/djayatillake/studybible-mcp"
