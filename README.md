@@ -73,6 +73,34 @@ Config file locations:
 - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
 - Linux: `~/.config/Claude/claude_desktop_config.json`
 
+### Command Line (no MCP client required)
+
+Every MCP tool is also available as a standalone CLI subcommand via the
+`studybible` command. Subcommands are generated automatically from the same
+tool schemas the MCP server uses.
+
+```bash
+# Install
+pip install -e .
+
+# Build the database (one-time)
+python scripts/download_stepbible.py
+python scripts/build_database.py
+
+# Use
+studybible list-tools                                # all 21 tools
+studybible lookup-verse "John 3:16"                  # verse + Greek/Hebrew
+studybible word-study --strongs G26                  # full LSJ entry for ἀγάπη
+studybible search-lexicon "love" --language greek --limit 5
+studybible get-cross-references --reference "Romans 3:21"
+studybible find-connection --person1 David --person2 Ruth
+studybible db-info                                   # resolved database path
+```
+
+Output is rendered as markdown with `rich` when attached to a terminal; use
+`--raw` (or pipe the output) for plain text. `--db-path` or the
+`STUDY_BIBLE_DB` env var overrides database auto-detection.
+
 ---
 
 ## How It Works
